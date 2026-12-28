@@ -508,7 +508,7 @@ func (r *NotifyMaintenanceReconciler) onSLAStart(nm *ngn2v1alpha1.NotifyMaintena
 	// POST .Status.SLA on a newly created NotifyMaintenance
 	if nm.Status.SLAExpires.IsZero() {
 		r.Log.Info("Setting notify.Status.SLA", "NotifyMaintenance", nm.String())
-		// start the SLA coutndown and set .status.slaExpires
+		// start the SLA countdown and set .status.slaExpires
 		r.slaTimer.StartCountDown(newNM)
 	}
 

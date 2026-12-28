@@ -116,7 +116,7 @@ var _ = Describe("NotifyMaintenance validation webhook", func() {
 
 	Context("validate create", func() {
 
-		It("should reject creation of NotifyMaintenance object if another NM ojbect with the same MaintenanceID and same NodeObject already exist", func() {
+		It("should reject creation of NotifyMaintenance object if another NM object with the same MaintenanceID and same NodeObject already exist", func() {
 			nmName := uuid.New().String()
 			nm := NotifyMaintenance{
 				ObjectMeta: v1.ObjectMeta{
@@ -146,7 +146,7 @@ var _ = Describe("NotifyMaintenance validation webhook", func() {
 			Expect(k8sClient.Create(ctx, &nm2)).NotTo(Succeed())
 		})
 
-		It("should succeed to create NotifyMaintenance object if another NM ojbect with the same MaintenanceID and different NodeObject already exist", func() {
+		It("should succeed to create NotifyMaintenance object if another NM object with the same MaintenanceID and different NodeObject already exist", func() {
 			nmName := uuid.New().String()
 			nm := NotifyMaintenance{
 				ObjectMeta: v1.ObjectMeta{
@@ -340,7 +340,7 @@ var _ = Describe("Notifymaintenance", func() {
 		Expect(nm.Status.IsSLAExpired()).To(BeFalse())
 	})
 
-	It("should report it's name in string", func() {
+	It("should report its name in string", func() {
 		Expect(nm.String()).To(Equal("bar/foo"))
 	})
 })

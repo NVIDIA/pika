@@ -442,7 +442,7 @@ var _ = Describe("NotifyMaintenanceReconciler", func() {
 			Expect(k8sClient.Create(ctx, nm)).Should(Succeed())
 			createdNotify := waitForNMInit(nm)
 
-			By("skiping the SLA period")
+			By("skipping the SLA period")
 			createdNotify.Status.MaintenanceStatus = ngn2v1alpha1.MaintenanceStarted
 			Expect(k8sClient.Status().Update(ctx, createdNotify)).To(Succeed())
 

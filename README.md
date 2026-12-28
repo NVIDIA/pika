@@ -28,7 +28,7 @@ every Maintenance follows the same steps:
 We created the NotifyMaintenance API to track these common states.
 
 ## NotifyMaintenance API
-The NotifyMaintenance API is a Kubernetes CRD that proivdes a description
+The NotifyMaintenance API is a Kubernetes CRD that provides a description
 of a Maintenance and the state of that Maintenance.  Using well-known states,
 controllers & operators can coordinate with one another to run complex drain
 and upgrade operations.
@@ -38,10 +38,10 @@ and upgrade operations.
 |------------------------|------------------------------------------------------------|------------------------------------------------------------------------------------------------|
 | MaintenanceUnknown     | NotifyMaintenance Creation                                 | A NotifyMaintenance has been created, but it's yet to be reconciled                            |
 | MaintenanceScheduled   | Maintenance was scheduled, ready to start                  | A NotifyMaintenance has been reconciled by PIKA                                                |
-| MaintenanceStarted     | Node was cordoned and labeled                              | Notify watchers that a Node is activly draining                                                |
+| MaintenanceStarted     | Node was cordoned and labeled                              | Notify watchers that a Node is actively draining                                                |
 | SLAExpired             | Workload drain SLA has been met                            | Notify watchers that any objects remaining may be forcefully removed at any time               |
-| ObjectsDrained         | Node is drained                                            | Notify wachters that a Node is drained and maintenance can start on the Node                   |  
-| Validating             | Test that a Node is ready for Production                   | Notify wachters that a Node is being validated as ready for production                         |
+| ObjectsDrained         | Node is drained                                            | Notify watchers that a Node is drained and maintenance can start on the Node                   |  
+| Validating             | Test that a Node is ready for Production                   | Notify watchers that a Node is being validated as ready for production                         |
 | MaintenanceIncomplete  | Maintenance wasn't completed                               | A maintenance wasn't completed for any reason. The Node is not ready for production            |
 | *_MaintenanceEnded_    | A request was made to delete a NotifyMaintenance           | A NotifyMaintenance object has a deletionTimestamp                                             |
 | *_MaintenanceComplete_ | A Node was uncordoned and the NotifyMaintenance removed    | A NotifyMaintenance object was removed and a Node uncordoned. Node is returned to production   |
@@ -69,7 +69,7 @@ The answer is, we don't want to tell you how to do your Maintenance. Instead, we
 want to provide one less API you have to build and maintain.
 
 ## How NVIDIA uses NotifyMaintenance
-NVIDIA's workloads on Kubernetes mostly made up of Cloud Gaming and AI.
+NVIDIA's workloads on Kubernetes are mostly made up of Cloud Gaming and AI.
 What these workloads have in common is they want to access GPU resources
 for a period of time.
 

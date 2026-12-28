@@ -171,7 +171,7 @@ func RecordPhaseTransitionTime(nmID string, newStatus ngn2v1alpha1.NotifyMainten
 	log.Info("RecordPhaseTransitionTime. Called to observe with", "prevTimeStamp.MaintenanceStatus:", prevTimeStamp.MaintenanceStatus, "diffMinutes: ", diffMinutes)
 }
 
-// Record phase transiton time from MaintenanceEnded to MaintenanceCompleted and the mainenance details.
+// Record phase transition time from MaintenanceEnded to MaintenanceCompleted and the maintenance details.
 func RecordCompletedMaintenance(nm *ngn2v1alpha1.NotifyMaintenance, deletionTimestamp *metav1.Time) {
 	l := len(nm.Status.TransitionTimestamps)
 	currTime := time.Now()

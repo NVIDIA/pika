@@ -108,7 +108,7 @@ func (r *NotifyMaintenance) ValidateDelete() error {
 // validate .spec
 func (r *NotifyMaintenance) validateSpec() error {
 	notifymaintenancelog.Info("validate spec", "NotifyMaintenance", r.String())
-	// ensure there are at least one entry in .spec.objects
+	// ensure there is at least one entry in .spec.objects
 	if r.Spec.MaintenanceID == "" {
 		return fmt.Errorf("please specify a MaintenanceID in .spec.MaintenanceID")
 	}
@@ -136,7 +136,7 @@ func (r *NotifyMaintenance) ValidateNonDuplication() (err error) {
 
 		for _, nm := range nmList.Items {
 			if nm.Spec.NodeObject == r.Spec.NodeObject {
-				err = fmt.Errorf("nofityMainenance objects with the same maintenanceID (%s) cannot have the same nodeObject (%s)", r.Spec.MaintenanceID, r.Spec.NodeObject)
+				err = fmt.Errorf("NotifyMaintenance objects with the same maintenanceID (%s) cannot have the same nodeObject (%s)", r.Spec.MaintenanceID, r.Spec.NodeObject)
 				notifymaintenancelog.Error(err, "ValidateNonDuplication")
 				return err
 			}
@@ -176,7 +176,7 @@ func (r *NotifyMaintenance) validateNode() error {
 	return nil
 }
 
-// validate there are no change of object when updating a NotifyMaintenance object
+// validate there is no change of object when updating a NotifyMaintenance object
 // pre-reqs:
 //   - validateSpec
 //   - validateNodes
